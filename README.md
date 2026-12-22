@@ -1,6 +1,6 @@
-# HAGD: Human Gene–Disease Knowledge Base
+# HAGD: Human Gene-Disease Knowledge Base
 
-**Paper:** HAGD: A Genome-Wide Human Gene–Disease Association Study Based on Functionome  
+**Paper:** HAGD: A Genome-Wide Human Gene-Disease Association Study Based on Functionome  
 **Author:** Yangxiu Liu  
 **Affiliation:** Beijing Zfayvivy Information Technology Company Limited  
 **Email:** liuyangxiu@alu.cau.edu.cn
@@ -46,7 +46,35 @@ figures/
   fig5_disease_category_pie.png     Disease category composition
   fig6_disease_chromosome_heatmap.png  Disease category × chromosome heatmap
   fig7_enrichment_top_terms.png     Top enriched GO terms
+scripts/
+  01_parse_gaf.py                   Parse Functionome GO annotations
+  02_fetch_gene_locations.py        Fetch chromosomal locations
+  03_fetch_disease_associations.py  Extract ClinVar gene-disease associations
+  04_go_enrichment.py               GO enrichment analysis
+  05_fill_missing_data.py           Fill missing gene annotation fields
+  06_add_disease_links.py           Add disease links and ClinVar IDs
+  07_integrate_database.py          Integrate all intermediate results
+  08_translate_diseases.py          Translate disease names
+  08b_translate_diseases_dictionary.py  Dictionary-based translation helper
+  09_build_bilingual_table.py       Build final bilingual table
+  10_build_html_viewer.py           Build standalone HAGD HTML viewer
+  11_generate_figures.py            Generate paper figures
+  vendor/                           Offline jQuery/DataTables assets
 ```
+
+## Scripts
+
+The scripts use paths relative to the repository root (the parent of `scripts/`), or the environment variable `GENE_DISEASE_HOME` if explicitly set. They contain no machine-specific absolute paths or personal credentials.
+
+Run order: `01` → `02` → `03` → `04` → `05` → `06` → `07` → `08`/`08b` → `09` → `10` → `11`, creating intermediate outputs under `results/`.
+
+## Input Data
+
+The large raw input datasets are not stored in this repository. To reproduce the pipeline, download the following files and place them in a local `data/` directory next to `scripts/`:
+
+- `functionome_release.gaf` from https://functionome.geneontology.org/
+- `clinvar_gene_condition_source_id_YYYYMMDD.tsv` from https://ftp.ncbi.nlm.nih.gov/pub/clinvar/gene_condition_source_id
+- `clinvar_variant_summary.txt.gz` from https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/variant_summary.txt.gz
 
 ## Final Data Table
 
