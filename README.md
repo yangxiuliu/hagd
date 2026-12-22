@@ -15,13 +15,13 @@ HAGD is a queryable human gene–disease knowledge base that integrates:
 
 The final resource contains 17,206 human genes, 66,884 GO annotations, and 7,937 gene–disease association records covering 6,855 diseases and 4,872 genes.
 
-## Online Viewer
+## Local Viewer
 
-Open the interactive HAGD webpage directly in your browser:
+The HTML viewer (`gene_disease_database.html`) is a large self-contained file (~5.7 MB). To use it:
 
-**https://yangxiuliu.github.io/hagd/gene_disease_database.html**
-
-The page is self-contained and can also be used offline by downloading `gene_disease_database.html`.
+1. Download `gene_disease_database.html` from this repository to your computer.
+2. Open the downloaded file locally in Chrome, Safari, Firefox, or Edge.
+3. No internet connection or server is required.
 
 It supports:
 
