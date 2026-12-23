@@ -58,7 +58,6 @@ scripts/
   09_build_bilingual_table.py       Build final bilingual table
   10_build_html_viewer.py           Build standalone HAGD HTML viewer
   11_generate_figures.py            Generate paper figures
-  12_generate_paper.py              Generate the Markdown manuscript
   vendor/                           Offline jQuery/DataTables assets
 ```
 
@@ -66,7 +65,7 @@ scripts/
 
 The scripts use paths relative to the repository root (the parent of `scripts/`), or the environment variable `GENE_DISEASE_HOME` if explicitly set. They contain no machine-specific absolute paths or personal credentials.
 
-Run order: `01` → `02` → `03` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12`, creating intermediate outputs under `results/`.
+Run order: `01` → `02` → `03` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11`, creating intermediate outputs under `results/`.
 
 ## Input Data
 
